@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Encryption & Decryption Forensic Tool</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='tool.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 Encryption & Decryption Forensic Tool</h1>
+
+<form method="POST">
+
+<textarea name="text" placeholder="Enter text here..."></textarea>
+
+<div class="buttons">
+
+<button type="submit" name="action" value="encrypt">
+Encrypt
+</button>
+
+<button type="submit" name="action" value="decrypt">
+Decrypt
+</button>
+
+</div>
+
+</form>
+
+
+{% if encrypted %}
+
+<div class="result">
+
+<h3>Encrypted Text</h3>
+
+<pre class="output">{{ encrypted }}</pre>
+
+</div>
+
+{% endif %}
+
+
+
+{% if decrypted %}
+
+<div class="result">
+
+<h3>Decrypted Text</h3>
+
+<pre class="output">{{ decrypted }}</pre>
+
+</div>
+
+{% endif %}
+
+
+
+{% if forensic %}
+
+<div class="forensic">
+
+<h3>Forensic Analysis</h3>
+
+<ul>
+
+{% for k,v in forensic.items() %}
+
+<li><b>{{k}}</b> : {{v}}</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
